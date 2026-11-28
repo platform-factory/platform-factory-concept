@@ -97,12 +97,24 @@ build ([glossary](../GLOSSARY.md)). M3 made a default-deny NetworkPolicy,
 `platform-default-deny`, part of the chart that renders every tenant
 namespace
 ([networkpolicy.yaml](https://github.com/platform-factory/platform-config/blob/b6ec26084c75/charts/system/templates/networkpolicy.yaml#L5-L37)),
-on a cluster rebuilt with Dataplane V2, the network-policy plugin it needs;
-and it added the Kyverno admission rule that refuses creating or changing a
-`LoadBalancer` or `NodePort` Service in a tenant namespace
-([deny-edge-objects.yaml](https://github.com/platform-factory/platform-config/blob/b6ec26084c75/kyverno/policies/deny-edge-objects.yaml#L70-L103)),
-which closes the third gap below. Both were tested in the
-[M3 build-log entry](../build-log/m3-approval-boundary.md) (C-34 and C-11).
+on a cluster rebuilt with Dataplane V2, the network-policy plugin it needs.
+It also added Kyverno admission rules that refuse, in a tenant namespace,
+creating or changing a `LoadBalancer` or `NodePort` Service
+([deny-edge-objects.yaml](https://github.com/platform-factory/platform-config/blob/b6ec26084c75/kyverno/policies/deny-edge-objects.yaml#L70-L103))
+and an `Ingress`, Gateway API or GKE gateway policy object made by hand
+([the next rule](https://github.com/platform-factory/platform-config/blob/b6ec26084c75/kyverno/policies/deny-edge-objects.yaml#L106-L155)):
+the Kyverno gate the third gap below names. The
+[M3 build-log entry](../build-log/m3-approval-boundary.md) records the tests
+as claims C-34 and C-11 (a claim is a prediction registered before the
+build; see the glossary). In C-11, 33 attempts at three doors were made and
+none was admitted. In C-34, the default as shipped stopped new pods
+resolving names from 16:22 to 16:38 UTC on 2026-10-31, because the allow
+list missed the node-local DNS cache; once that allow was added, no
+connection passed from one tenant to the other by Service name, ClusterIP
+or pod IP. The policy file states the limit: a team's `admin` role can
+still delete the policy or add an allow-all for its own pods
+([L20-L25](https://github.com/platform-factory/platform-config/blob/b6ec26084c75/charts/system/templates/networkpolicy.yaml#L20-L25)).
+The entry does not report on the first two gaps.
 
 *Added 2026-09-23.* A tenant is a System, one deployable unit with its own
 namespace (ADR-0012), owned by a team inside one company. Trust runs

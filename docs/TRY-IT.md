@@ -470,7 +470,10 @@ your connection.
 Say so in the concept repo's
 [Discussions](https://github.com/platform-factory/platform-factory-concept/discussions)
 (Q&A), with the step, your platform, your Docker version and the last lines
-of output; or open an issue in the repo the step runs. Security problems go
+of output. Use Discussions for every step: steps 3, 8, 9 and 12 run
+`svc-hello` and `factory-controls`, and until M4 closes those two repos close
+pull requests and issues from outside the project without review, so that
+nothing from outside changes the run being measured. Security problems go
 to the repo's private vulnerability reporting
 (`https://github.com/platform-factory/<repo>/security/advisories/new`), not
 to a public thread; see [SECURITY.md](https://github.com/platform-factory/.github/blob/main/SECURITY.md).

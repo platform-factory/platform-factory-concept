@@ -56,8 +56,9 @@ it finds no fixtures at all.
 
 ## 3. A pull request can edit the workflow behind its own required check
 
-On the `pull_request` trigger, GitHub runs the workflow from the pull
-request's head. So a test pull request that replaced the check step in
+On the `pull_request` trigger, GitHub runs the workflow file as the pull
+request has it, not as the default branch has it. So a test pull request that
+replaced the check step in
 `.github/workflows/check.yml` with `echo`, and added a route file the check
 refuses, was shown by GitHub as clean and mergeable. The required review, by a
 team named `security`, covered `external/` (the public routes) alone, and the

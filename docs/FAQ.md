@@ -78,8 +78,8 @@ self-awarded. What you can re-test without trusting the author: the dates
 GitHub records ([question 6](#6-was-it-really-registered-in-advance)), the
 pull-request checks in [TRY-IT](TRY-IT.md), and each repo's CODEOWNERS file
 and live branch rules, which
-`gh api repos/platform-factory/<repo>/rules/branches/main` prints. Since M3,
-the third milestone, a test that cannot tell one grade from a better one gets
+`gh api repos/platform-factory/<repo>/rules/branches/main` prints. Since
+milestone M3, a test that cannot tell one grade from a better one gets
 a ceiling, the highest grade it can get, written down before the run; one
 person standing on both sides of a rule is one such case.
 [ADR-0020](adr/0020-a-failed-test-is-graded-without-abandoning-the-design.md)

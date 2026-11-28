@@ -12,7 +12,7 @@ graph TD
   T["A team's change"]
   SVC["The service's own repo: code, k8s/ manifests, and claims.yaml, which asks for a database"]
   SYS["systems repo: one file per tenant"]
-  EDGE["edge-config repo: one file per route; the route files check must pass"]
+  EDGE["edge-config repo: one file per route, and the route files check must pass"]
   A1["By design, in ADR-0001, the team approves. GitHub requires no approval"]
   A2["By design the platform team approves. GitHub requires no approval"]
   A3["internal/: by design the platform team. GitHub requires no approval"]

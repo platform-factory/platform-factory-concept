@@ -58,8 +58,8 @@ ceiling. M2's is dated 2026-09-02, M3's 2026-10-27 and M4's 2026-11-11.
 
 **Correction.** A dated, numbered note added to a readiness note after it was
 tagged, each before the step it bears on. It does not edit the note or the
-ADR, which are read with it; M4's fourteen corrections (2026-11-15 to
-2026-11-21) change no pass line, falsifier or ceiling.
+ADR, which are read with it; M4's fifteen corrections (2026-11-15 to
+2026-11-28) change no pass line, falsifier or ceiling.
 
 **Grades.** A claim is UNTESTED until a build-log entry grades it. Since M3
 ([ADR-0020](adr/0020-a-failed-test-is-graded-without-abandoning-the-design.md)):

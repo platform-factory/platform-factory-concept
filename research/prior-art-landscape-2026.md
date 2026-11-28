@@ -82,6 +82,44 @@ Part 7 now sits under TL;DR 1, next to the claims it qualifies; where it
 quoted the old wording, "nothing found as of 2026-07-31", it now quotes the
 new tag.
 
+**Correction (2026-11-28).** A re-run on this date, as TL;DR 1's caveat
+asks, found statements below that no longer hold; the body is not rewritten.
+
+1. **"Enforcement is empty" (TL;DR 3) no longer holds:** systems that grant
+   merge rights from a counted record, and take them back after a revert,
+   have been described in public. In the talk "Progressive Delivery for
+   Trust: How Agents Earn the Right to Merge" (KubeCon + CloudNativeCon North
+   America, 2026-11-11; slides published with the session), one narrow class
+   of change is granted per repository and ecosystem after 30 consecutive
+   clean merges; it begins in shadow mode, and a revert suspends the grant
+   automatically [C].
+2. **"The nearest per-class neighbours are Renovate and Dependabot" (TL;DR 1,
+   Part 6) is out of date:** nearer ones exist, the talk among them. Under
+   GitHub's changelog entry of 2026-10-28, an approval by Copilot code
+   review, an AI reviewer, can count toward a repository's required
+   approvals: off by default, and admins choose the file paths it may
+   approve [C].
+3. **Read in the re-run, not re-read for this note [I]:**
+   - https://github.com/smk762/ai-code-auditor/issues/61: levels per
+     repository and finding class, demoted automatically.
+   - https://github.com/os-santiago/ai-sdlc/pull/279: a per-repository
+     trust ladder; promotion and demotion come as pull requests.
+   - https://github.com/ahmed-3m/mergeproof: a kind of agent change merges
+     alone after clean outcomes; a revert removes that.
+4. **Flagged, not corrected:** the re-run reported that Weave Intelligence
+   puts autonomy at the class of work (post bylined 2026-10-14), against
+   Part 6's organisation-maturity reading of its ladder; and that arXiv
+   2607.23586 (Part 3), quoted here from version 1, was revised. Its abstract
+   page lists version 2, of 2026-11-25 [C]. Neither text was re-read.
+5. **Still not found:** a stated rule that a change leaves the owning team's
+   repository only when someone else must approve it; falsifiable claims
+   registered before each milestone of a platform build and graded in
+   public; blind seeded faults that measure whether the human reviewer of
+   agent pull requests is reviewing. Each is [not found in this search,
+   2026-11-28].
+6. **Not covered:** Reddit, LinkedIn and Slack communities were not
+   searched; several close items were not re-checked at source.
+
 ---
 
 ## TL;DR

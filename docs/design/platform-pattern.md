@@ -92,6 +92,18 @@ and an Artifact Registry prefix. Two properties matter:
 
 ## The tenant model
 
+*2026-11-28:* this section predates milestone M3, the approval-boundary
+build ([glossary](../GLOSSARY.md)). M3 made a default-deny NetworkPolicy,
+`platform-default-deny`, part of the chart that renders every tenant
+namespace
+([networkpolicy.yaml](https://github.com/platform-factory/platform-config/blob/b6ec26084c75/charts/system/templates/networkpolicy.yaml#L5-L37)),
+on a cluster rebuilt with Dataplane V2, the network-policy plugin it needs;
+and it added the Kyverno admission rule that refuses creating or changing a
+`LoadBalancer` or `NodePort` Service in a tenant namespace
+([deny-edge-objects.yaml](https://github.com/platform-factory/platform-config/blob/b6ec26084c75/kyverno/policies/deny-edge-objects.yaml#L70-L103)),
+which closes the third gap below. Both were tested in the
+[M3 build-log entry](../build-log/m3-approval-boundary.md) (C-34 and C-11).
+
 *Added 2026-09-23.* A tenant is a System, one deployable unit with its own
 namespace (ADR-0012), owned by a team inside one company. Trust runs
 differently in the two directions. *Toward the platform*, a tenant's input is

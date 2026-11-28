@@ -158,7 +158,7 @@ reality gate (Policy Analyzer at the organisation, ADR-0019 §5) has no record
 in the evidence from before S3; Apply B's "reads before" file holds two of the reads and the
 plan (see C-31). The Policy Analyzer read was first made on 2026-10-29 at
 06:00:40Z, 26 minutes into S3 and after Apply B: `gcloud asset analyze-iam-policy
---organization=545291611456 --identity=serviceAccount:config-connector@…`,
+--organization=ORGANISATION-ID --identity=serviceAccount:config-connector@…`,
 **with neither `--expand-roles` nor `--analyze-service-account-impersonation`**.
 The operator's organisation-level access was enough, and the result says
 "fully explored". It returns **five bindings, all attached to
@@ -1173,8 +1173,8 @@ by the operator); Apply A ran on 2026-10-16 at 03:04:44–46Z; Apply B ran on
 
 **The export cannot be tied to a session.** The billing export in BigQuery
 dataset `thecloudgeek.billing` holds tables only for billing account
-`015588-C94B87-3A50AF`, with no rows for `platform-factory-ref`. The project
-bills to `0174CB-E6957B-042C42`. This is the mismatch the M1 entry recorded on
+`BILLING-ACCOUNT-A`, with no rows for `platform-factory-ref`. The project
+bills to `BILLING-ACCOUNT-B`. This is the mismatch the M1 entry recorded on
 2026-08-28 ("the export must be keyed to billing account ...; the pre-existing
 table in that dataset covers a different account"), called there "a one-query
 follow-up, not a missing premise". It has stayed unrepaired through M2 and M2b.
@@ -1196,7 +1196,7 @@ What can be stated without the export is wall-clock, and only that:
 The unparked instance is the prediction's "session left running", in miniature
 and uncosted: 3h15m49s of an instance the plan had parked, with no figure for
 what it cost. What is needed, and is the human's to do: enable a billing export
-for `0174CB-E6957B-042C42`. The M1 entry's expectation (US multi-region
+for `BILLING-ACCOUNT-B`. The M1 entry's expectation (US multi-region
 backfills the current and previous month) has not been checked for this
 dataset, and a backfill reaching 2026-10-19/20 and 2026-10-27 is [unverified].
 Everything the register asks for after that (list-price and net spend per
@@ -1705,8 +1705,8 @@ unconditionally, bears on how HELD is worded, not on whether the test passes.
 ### C-32 — Rebuild cost is measured, not estimated
 
 **Grade: UNTESTED, not WRONG** (2026-10-31). Cell words: "the test did not
-run: the only billing export is keyed to billing account 015588-C94B87-3A50AF
-and holds no rows for the project, which bills to 0174CB-E6957B-042C42; the
+run: the only billing export is keyed to billing account BILLING-ACCOUNT-A
+and holds no rows for the project, which bills to BILLING-ACCOUNT-B; the
 2026-08-28 M1 follow-up was never done. Read literally both "Falsified if"
 clauses are met; they are read as written for an export that exists, and
 ADR-0009's $0.50/h stands as a published, unmeasured estimate. No figure in the
@@ -2110,7 +2110,7 @@ whether it looks to need a superseding ADR.
 
 ## What is pending, in one place
 
-- **The billing export** for `0174CB-E6957B-042C42`, enabled by the human, then
+- **The billing export** for `BILLING-ACCOUNT-B`, enabled by the human, then
   a dated post-close addendum for C-32 if it returns rows for 2026-10-19/20,
   10-27 and 10-29.
 - **The tag `m2b-close`, its release and the Software Heritage save.**
@@ -2126,3 +2126,23 @@ Done at the desk on 2026-10-29: the C-28 (b2) render record, the PR runs of the
 claim-schema cases, and Crossplane's requests (not needed, because both sides
 are counted as working set). The empty correction commit on `platform-roles`
 `main` for `b766d81` is made (C-31 Data).
+
+## Post-close addendum, 2026-11-28: three account identifiers masked
+
+On 2026-11-28, on the maintainer's instruction, three identifiers in this
+entry were replaced with placeholders, in seven places:
+
+- two billing-account ids, now `BILLING-ACCOUNT-A` (the account the only
+  billing export is keyed to) and `BILLING-ACCOUNT-B` (the account the
+  reference project bills to): three places in C-32's data, two in C-32's
+  grade, and one under "What is pending";
+- the organisation id, now `ORGANISATION-ID`, in the Policy Analyzer command
+  under "Built".
+
+They name the maintainer's own accounts, and nothing in the entry needs them
+to be followed. No measurement, grade or finding changes: C-32's finding is
+that the export and the project are on two different billing accounts, and
+the two placeholders keep that. Nothing else in the entry was touched. The
+earlier commits of this file, and the tags made before this date, still hold
+the original text; history is not rewritten.
+

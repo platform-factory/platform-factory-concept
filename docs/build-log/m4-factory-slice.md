@@ -950,3 +950,40 @@ and a later addendum records it.
 - The organisation Actions policy `m4-pull-request-target` is unchanged.
 
 The README's repo table now says `factory-controls` is archived.
+
+## Post-close addendum, 2026-11-29 (third): the two Apps deleted, and the model credential
+
+All times are UTC.
+
+**The Apps.** The maintainer deleted both Apps on 2026-11-29:
+`platform-factory-agent` at 18:07:16Z and `platform-factory-ratchet` at
+18:07:41Z [C, the organisation's audit log, `integration.destroy` by the owner
+account, read 2026-11-29; that log is not public]. Deleting an App removes
+its installations and its keys. Read afterwards, at 18:08:58Z: a GET of each
+App returns Not Found, and the organisation lists one installation, the
+`claude` App's.
+
+**The model credential.** On 2026-11-29 the maintainer said the credential
+was deleted at the provider. The delegate holds no copy of it and cannot read
+the provider's list of keys, so this rests on the maintainer's word
+[unverified by the delegate].
+
+**The readiness note's close-out, as it ended.**
+
+| Step as the note promises it | How it ended |
+|---|---|
+| The delegate disables the agent's workflow | Done; it never ran (the entry's close-out table) |
+| The delegate sets the rung entry to 1 | Not applicable: no rung entry was ever written |
+| The reveal job publishes the seed key | Not done. The key was not revealed |
+| The owner suspends or uninstalls both Apps and deletes their keys | Done by the maintainer: both Apps deleted at 18:07Z on 2026-11-29 |
+| The owner deletes the model credential | Its stored copy was deleted at 17:36:08Z by the delegate on the maintainer's instruction; the maintainer says the credential itself was then deleted at the provider |
+| The owner deletes the seed key | Its stored copy was deleted at 17:36:06Z by the delegate on the maintainer's instruction, unrevealed. The build's own files hold only its SHA-256 |
+| The owner decides the `claude` App's installation | Not done by 18:09Z on 2026-11-29: it still reads all repositories |
+
+**Recorded as not done, at 18:09Z on 2026-11-29.** The `claude` App's
+installation reads all repositories. Team `platform` holds only the second
+account. The organisation Actions policy `m4-pull-request-target` is
+unchanged and active. None of the three is M4 machinery in use any more: no
+M4 App remains, no M4 secret is stored in the organisation, the three M4
+repositories are archived, and `svc-hello` has no M4 workflow. This is the last addendum planned for the
+close-out.
